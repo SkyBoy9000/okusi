@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import './Glava.css'
 
 const povezave = [
@@ -12,6 +12,9 @@ const povezave = [
 
 function Glava() {
   const [odprto, setOdprto] = useState(false)
+  const { pathname } = useLocation()
+  // Povezava »Recepti« je aktivna tudi na straneh s podrobnostmi, ne pa pri dodajanju.
+  const jeSeznam = pathname.startsWith('/recepti') && pathname !== '/recepti/novo'
 
   // Meni zapremo s tipko Esc.
   useEffect(() => {
@@ -45,7 +48,12 @@ function Glava() {
           <ul>
             {povezave.map((p) => (
               <li key={p.to}>
-                <NavLink to={p.to} end onClick={() => setOdprto(false)}>
+                <NavLink
+                  to={p.to}
+                  end
+                  className={p.to === '/recepti' && jeSeznam ? 'active' : undefined}
+                  onClick={() => setOdprto(false)}
+                >
                   {p.oznaka}
                 </NavLink>
               </li>

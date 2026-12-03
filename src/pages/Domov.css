@@ -1,0 +1,42 @@
+.hero {
+  padding: var(--razmik-5) 0;
+}
+
+.hero__besedilo {
+  max-width: 38rem;
+  font-size: var(--velikost-velika);
+  color: var(--barva-besedilo-bledo);
+}
+
+.hero__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-3);
+}
+
+.domov__prednosti {
+  margin-top: var(--razmik-5);
+}
+
+.prednosti {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.mreza {
+  display: grid;
+  gap: var(--razmik-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .mreza {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .mreza {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
