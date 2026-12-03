@@ -125,6 +125,10 @@
 }
 
 @media (min-width: 768px) {
+  .glava__notranjost {
+    padding-inline: var(--razmik-4);
+  }
+
   .glava__hamburger {
     display: none;
   }

@@ -1,16 +1,68 @@
-# React + Vite
+# Okusi: katalog receptov
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend spletne aplikacije **Okusi**, narejen v Reactu (Vite) kot Vaja 7 pri predmetu Spletne aplikacije.
+Aplikacija za zdaj prikazuje testne podatke, povezava z bazo bo dodana kasneje.
 
-Currently, two official plugins are available:
+## Opis
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Okusi je spletni katalog receptov. Uporabniki lahko iščejo recepte po imenu in kategoriji, si ogledajo sestavine in postopek
+priprave ter dodajajo in urejajo svoje recepte.
 
-## React Compiler
+## Ciljni uporabniki
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- domači kuharji, ki iščejo preproste vsakdanje recepte,
+- začetniki, ki potrebujejo jasne korake priprave,
+- uporabniki, ki želijo na enem mestu zbrati svoje recepte.
 
-## Expanding the Oxlint configuration
+## Načrtovane funkcionalnosti
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- pregled in iskanje receptov (po imenu in kategoriji),
+- podrobnosti recepta s sestavinami in postopkom,
+- dodajanje in urejanje receptov,
+- registracija in prijava uporabnikov,
+- povezava z bazo podatkov (naslednja vaja).
+
+## Strani
+
+| Pot | Stran |
+| --- | --- |
+| `/` | Domača stran |
+| `/recepti` | Seznam receptov z iskanjem in filtriranjem |
+| `/recepti/:id` | Podrobnosti recepta (dinamična pot) |
+| `/recepti/novo` | Obrazec za dodajanje recepta |
+| `/recepti/:id/uredi` | Obrazec za urejanje recepta |
+| `/prijava` | Prijava |
+| `/registracija` | Registracija |
+| `*` | Stran 404 |
+
+## Namestitev in zagon
+
+Potrebuješ Node.js (različica 20 ali novejša).
+
+```bash
+git clone <povezava-do-repozitorija>
+cd okusi
+npm install
+npm run dev
+```
+
+Aplikacija je nato na naslovu, ki ga izpiše Vite (običajno http://localhost:5173).
+
+Drugi ukazi:
+
+```bash
+npm run lint     # preverjanje kode
+npm run build    # produkcijska različica v mapi dist
+npm run preview  # lokalni ogled produkcijske različice
+```
+
+## Struktura projekta
+
+```
+src/
+  assets/      slike in ikone
+  components/  ponovno uporabne komponente
+  data/        testni podatki (recepti)
+  layouts/     skupna postavitev (Layout z glavo, nogo in Outlet)
+  pages/       strani aplikacije
+```
