@@ -1,0 +1,9 @@
+.znacka {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--barva-primarna-svetla);
+  color: var(--barva-primarna-temna);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

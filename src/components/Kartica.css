@@ -1,0 +1,11 @@
+.kartica {
+  background: var(--barva-povrsina);
+  border: 1px solid var(--barva-obroba);
+  border-radius: var(--polmer);
+  padding: var(--razmik-4);
+  box-shadow: var(--senca);
+}
+
+.kartica__naslov {
+  margin-bottom: var(--razmik-3);
+}

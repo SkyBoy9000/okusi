@@ -1,0 +1,51 @@
+.polje {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-1);
+  margin-bottom: var(--razmik-2);
+}
+
+.polje__oznaka {
+  font-weight: 600;
+}
+
+.polje input,
+.polje select,
+.polje textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--barva-povrsina);
+  border: 2px solid var(--barva-obroba);
+  border-radius: var(--polmer);
+  transition:
+    border-color var(--prehod),
+    box-shadow var(--prehod);
+}
+
+.polje input:hover,
+.polje select:hover,
+.polje textarea:hover {
+  border-color: var(--barva-primarna);
+}
+
+.polje input:focus-visible,
+.polje select:focus-visible,
+.polje textarea:focus-visible {
+  outline: none;
+  border-color: var(--barva-fokus);
+  box-shadow: 0 0 0 4px rgb(29 78 216 / 0.2);
+}
+
+.polje [aria-invalid='true'] {
+  border-color: var(--barva-napaka);
+}
+
+/* Prostor je vedno rezerviran, da se postavitev ob napaki ne premakne. */
+.polje__napaka {
+  min-height: 1.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--barva-napaka);
+}

@@ -1,0 +1,9 @@
+.naslov-strani {
+  margin-bottom: var(--razmik-4);
+}
+
+.naslov-strani__podnaslov {
+  color: var(--barva-besedilo-bledo);
+  font-size: var(--velikost-velika);
+  max-width: 40rem;
+}
