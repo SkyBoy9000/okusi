@@ -1,0 +1,65 @@
+.recept-kartica {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--barva-povrsina);
+  border: 1px solid var(--barva-obroba);
+  border-radius: var(--polmer);
+  box-shadow: var(--senca);
+  transition:
+    transform var(--prehod),
+    box-shadow var(--prehod);
+}
+
+.recept-kartica:hover,
+.recept-kartica:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--senca-povecana);
+}
+
+.recept-kartica__slika {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.recept-kartica__telo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: var(--razmik-2);
+  padding: var(--razmik-3);
+}
+
+.recept-kartica__naslov {
+  margin: 0;
+}
+
+/* Povezava prekrije celo kartico, da je klikljiva povsod. */
+.recept-kartica__povezava {
+  color: var(--barva-besedilo);
+  text-decoration: none;
+}
+
+.recept-kartica__povezava::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.recept-kartica__povezava:hover {
+  color: var(--barva-primarna);
+}
+
+.recept-kartica__opis {
+  margin: 0;
+  color: var(--barva-besedilo-bledo);
+}
+
+.recept-kartica__meta {
+  margin: auto 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

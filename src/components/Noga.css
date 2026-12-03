@@ -1,0 +1,11 @@
+.noga {
+  padding: var(--razmik-4) var(--razmik-3);
+  background: var(--barva-primarna-svetla);
+  border-top: 1px solid var(--barva-obroba);
+  text-align: center;
+  color: var(--barva-besedilo-bledo);
+}
+
+.noga p {
+  margin: 0;
+}

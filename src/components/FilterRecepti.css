@@ -1,0 +1,12 @@
+.filter {
+  display: grid;
+  gap: var(--razmik-2);
+  margin-bottom: var(--razmik-3);
+}
+
+@media (min-width: 768px) {
+  .filter {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--razmik-3);
+  }
+}
