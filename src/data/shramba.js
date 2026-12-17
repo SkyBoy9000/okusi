@@ -2,7 +2,7 @@
 // se zamenjajo samo ta datoteka in klici v PodatkiProvider.jsx.
 const KLJUC = 'okusi'
 
-const prazno = { uporabniki: [], prijavljenId: null, recepti: [] }
+const prazno = { uporabniki: [], prijavljenId: null, recepti: [], izbrisani: [] }
 
 export function beri() {
   try {

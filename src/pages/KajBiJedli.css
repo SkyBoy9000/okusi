@@ -1,0 +1,69 @@
+.predlogi {
+  /* Kartica med letenjem ne sme razširiti strani. */
+  overflow-x: clip;
+  text-align: center;
+}
+
+.predlogi .vlecenje__telo {
+  text-align: left;
+}
+
+.predlogi__obrazec {
+  max-width: 40rem;
+}
+
+.predlogi__namig {
+  margin-bottom: var(--razmik-2);
+  color: var(--barva-besedilo-bledo);
+}
+
+.predlogi__ideje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+  margin-bottom: var(--razmik-4);
+}
+
+.predlogi__ideja {
+  padding: 0.25rem 0.8rem;
+  background: var(--barva-primarna-svetla);
+  border: 0;
+  border-radius: 999px;
+  color: var(--barva-primarna-temna);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.predlogi__ideja:hover {
+  box-shadow: inset 0 0 0 2px var(--barva-primarna);
+}
+
+.predlogi__stanje {
+  margin-bottom: var(--razmik-2);
+  font-weight: 600;
+}
+
+.predlogi__dejanja,
+.predlogi__konec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--razmik-3);
+  margin-top: var(--razmik-4);
+}
+
+.predlogi__dejanja {
+  justify-content: center;
+}
+
+.predlogi__povezava {
+  padding: var(--razmik-1);
+  background: none;
+  border: 0;
+  color: var(--barva-primarna-temna);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

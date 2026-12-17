@@ -1,0 +1,98 @@
+.vlecenje {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.vlecenje__kartica {
+  position: relative;
+  overflow: hidden;
+  background: var(--barva-povrsina);
+  border: 1px solid var(--barva-obroba);
+  border-radius: calc(var(--polmer) * 1.5);
+  box-shadow: var(--senca-povecana);
+  cursor: grab;
+  user-select: none;
+  /* Navpično drsenje strani na telefonu še vedno deluje. */
+  touch-action: pan-y;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+  animation: vlecenje-prihod 0.25s ease;
+}
+
+.vlecenje__kartica--vlece {
+  cursor: grabbing;
+  transition: none;
+}
+
+@keyframes vlecenje-prihod {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.vlecenje__slika {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.vlecenje__oznaka {
+  position: absolute;
+  top: var(--razmik-3);
+  padding: var(--razmik-1) var(--razmik-3);
+  background: var(--barva-povrsina);
+  border: 3px solid currentcolor;
+  border-radius: var(--polmer);
+  font-weight: 700;
+}
+
+.vlecenje__oznaka--da {
+  left: var(--razmik-3);
+  color: #166534;
+  rotate: -8deg;
+}
+
+.vlecenje__oznaka--ne {
+  right: var(--razmik-3);
+  color: var(--barva-napaka);
+  rotate: 8deg;
+}
+
+.vlecenje__telo {
+  padding: var(--razmik-3) var(--razmik-4) var(--razmik-4);
+}
+
+.vlecenje__ustreza {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--barva-primarna-temna);
+}
+
+.vlecenje__naslov {
+  margin: 0 0 var(--razmik-2);
+}
+
+.vlecenje__opis {
+  color: var(--barva-besedilo-bledo);
+}
+
+.vlecenje__meta {
+  margin: var(--razmik-3) 0 0;
+  font-weight: 600;
+}
+
+.vlecenje__gumba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--razmik-3);
+  margin-top: var(--razmik-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlecenje__kartica {
+    animation: none;
+  }
+}

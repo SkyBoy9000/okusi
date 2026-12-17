@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { usePodatki } from '../context/podatki'
-import { kategorije, tezavnosti } from '../data/recepti'
+import { tezavnosti } from '../data/recepti'
 import Gumb from '../components/Gumb'
+import IzbiraKategorij from '../components/IzbiraKategorij'
+import IzbiraSlike from '../components/IzbiraSlike'
 import Kartica from '../components/Kartica'
 import NaslovStrani from '../components/NaslovStrani'
 import VnosnoPolje from '../components/VnosnoPolje'
@@ -19,19 +21,11 @@ const vVrstice = (besedilo) =>
 // Ista stran služi dodajanju (/recepti/novo) in urejanju (/recepti/:id/uredi).
 function ReceptObrazec() {
   const { id } = useParams()
-  const { recepti, smeUrejati } = usePodatki()
+  const { recepti } = usePodatki()
   if (id === undefined) return <Obrazec key="novo" />
 
   const recept = recepti.find((r) => r.id === Number(id))
   if (!recept) return <NiNajdeno sporocilo="Recepta za urejanje ne najdemo." />
-  if (!smeUrejati(recept)) {
-    return (
-      <>
-        <NaslovStrani naslov="Uredi recept" podnaslov="Ta recept lahko ureja samo njegov avtor." />
-        <Gumb to={`/recepti/${recept.id}`}>Nazaj na recept</Gumb>
-      </>
-    )
-  }
   return <Obrazec key={id} recept={recept} />
 }
 
@@ -40,6 +34,7 @@ function Obrazec({ recept }) {
   const { shraniRecept } = usePodatki()
   const navigate = useNavigate()
   const [napake, setNapake] = useState({})
+  const [slikaKljuc, setSlikaKljuc] = useState(recept?.slikaKljuc ?? 'privzeta')
   const obrazec = useRef(null)
   const urejanje = recept !== undefined
 
@@ -56,16 +51,17 @@ function Obrazec({ recept }) {
     const podatki = new FormData(e.target)
     const polja = {
       naziv: podatki.get('naziv').trim(),
-      kategorija: podatki.get('kategorija'),
+      kategorije: podatki.getAll('kategorije'),
       opis: podatki.get('opis').trim(),
       cas: Number(podatki.get('cas')),
       tezavnost: podatki.get('tezavnost'),
       sestavine: vVrstice(podatki.get('sestavine')),
       koraki: vVrstice(podatki.get('koraki')),
+      slikaKljuc,
     }
     const nove = {}
     if (!polja.naziv) nove.naziv = 'Vnesi naziv recepta.'
-    if (!polja.kategorija) nove.kategorija = 'Izberi kategorijo.'
+    if (polja.kategorije.length === 0) nove.kategorije = 'Izberi vsaj eno kategorijo.'
     if (polja.opis.length < 10) nove.opis = 'Opis naj ima vsaj 10 znakov.'
     if (!(polja.cas > 0)) nove.cas = 'Vnesi čas priprave v minutah, samo številko.'
     if (polja.sestavine.length === 0) nove.sestavine = 'Vnesi vsaj eno sestavino.'
@@ -78,7 +74,7 @@ function Obrazec({ recept }) {
     try {
       navigate(`/recepti/${shraniRecept(polja, recept?.id)}`)
     } catch {
-      setNapake({ splosna: 'Shranjevanje v brskalnik ni uspelo. Poskusi znova.' })
+      setNapake({ splosna: 'Shranjevanje ni uspelo. Shramba brskalnika je morda polna, zato poskusi s pripravljeno sliko.' })
     }
   }
 
@@ -91,20 +87,7 @@ function Obrazec({ recept }) {
       <Kartica razred="obrazec">
         <form ref={obrazec} onSubmit={oddaj} noValidate>
           <VnosnoPolje oznaka="Naziv" name="naziv" defaultValue={recept?.naziv} napaka={napake.naziv} />
-          <VnosnoPolje
-            oznaka="Kategorija"
-            tip="select"
-            name="kategorija"
-            defaultValue={recept?.kategorija ?? ''}
-            napaka={napake.kategorija}
-          >
-            <option value="">Izberi kategorijo</option>
-            {kategorije.map((k) => (
-              <option key={k} value={k}>
-                {k}
-              </option>
-            ))}
-          </VnosnoPolje>
+          <IzbiraKategorij name="kategorije" izbrane={recept?.kategorije} napaka={napake.kategorije} />
           <VnosnoPolje
             oznaka="Opis (vsaj 10 znakov)"
             tip="textarea"
@@ -148,6 +131,7 @@ function Obrazec({ recept }) {
             defaultValue={recept?.koraki.join('\n')}
             napaka={napake.koraki}
           />
+          <IzbiraSlike vrednost={slikaKljuc} onSprememba={setSlikaKljuc} />
           {napake.splosna && (
             <p className="obrazec__napaka" role="alert">
               {napake.splosna}

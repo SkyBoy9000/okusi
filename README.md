@@ -16,9 +16,11 @@ priprave ter dodajajo in urejajo svoje recepte.
 
 ## Načrtovane funkcionalnosti
 
-- pregled in iskanje receptov (po imenu in kategoriji),
+- pregled in iskanje receptov (po imenu in več kategorijah hkrati),
+- predlogi receptov po želji (»Kaj bi danes jedli?«) z izbiranjem levo/desno,
 - podrobnosti recepta s sestavinami in postopkom,
-- dodajanje in urejanje receptov,
+- dodajanje, urejanje in brisanje receptov,
+- izbira pripravljene slike ali nalaganje svoje,
 - registracija in prijava uporabnikov,
 - povezava z bazo podatkov (naslednja vaja).
 
@@ -31,6 +33,7 @@ priprave ter dodajajo in urejajo svoje recepte.
 | `/recepti/:id` | Podrobnosti recepta (dinamična pot) |
 | `/recepti/novo` | Obrazec za dodajanje recepta (samo prijavljeni) |
 | `/recepti/:id/uredi` | Obrazec za urejanje recepta (samo prijavljeni) |
+| `/kaj-bi-jedli` | Predlogi receptov glede na napisano željo |
 | `/prijava` | Prijava |
 | `/registracija` | Registracija |
 | `*` | Stran 404 |

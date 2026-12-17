@@ -17,6 +17,12 @@
   font-weight: 600;
 }
 
+.podrobnosti__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-3);
+}
+
 .podrobnosti__stolpca {
   display: grid;
   gap: var(--razmik-3);

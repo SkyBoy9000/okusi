@@ -1,16 +1,25 @@
 import { useEffect, useState } from 'react'
 import { recepti as testniRecepti } from '../data/recepti'
 import { beri, nakljucniNiz, zapisi, zgostiGeslo } from '../data/shramba'
-import privzetaSlika from '../assets/slike/privzeta.svg'
+import { poisciSliko } from '../data/slike'
 import { PodatkiContext } from './podatki'
 
-// Testnim receptom dodamo shranjene spremembe in recepte uporabnikov.
-function zdruziRecepte(shranjeni) {
+// Starejši shranjeni recepti imajo eno samo kategorijo, zato jo pretvorimo v seznam.
+const sKategorijami = ({ kategorija, ...r }) => ({ ...r, kategorije: r.kategorije ?? [kategorija] })
+
+// Testnim receptom dodamo shranjene spremembe in recepte uporabnikov, izbrisane izpustimo.
+function zdruziRecepte({ recepti, izbrisani }) {
+  const shranjeni = recepti.map(sKategorijami)
   const testniId = new Set(testniRecepti.map((r) => r.id))
   return [
-    ...testniRecepti.map((r) => ({ ...r, ...shranjeni.find((s) => s.id === r.id) })),
-    ...shranjeni.filter((s) => !testniId.has(s.id)).map((s) => ({ ...s, slika: privzetaSlika, alt: '' })),
+    ...testniRecepti.map((r) => ({ slikaKljuc: String(r.id), ...r, ...shranjeni.find((s) => s.id === r.id) })),
+    ...shranjeni.filter((s) => !testniId.has(s.id)).map((s) => ({ slikaKljuc: 'privzeta', ...s })),
   ]
+    .filter((r) => !izbrisani.includes(r.id))
+    .map((r) => {
+      const { url, alt } = poisciSliko(r.slikaKljuc, r.naziv)
+      return { ...r, slika: url, alt }
+    })
 }
 
 const uredi = (email) => email.trim().toLowerCase()
@@ -31,7 +40,7 @@ function PodatkiProvider({ children }) {
     setStanje(novo)
   }
 
-  const recepti = zdruziRecepte(stanje.recepti)
+  const recepti = zdruziRecepte(stanje)
   const uporabnik = stanje.uporabniki.find((u) => u.id === stanje.prijavljenId) ?? null
 
   // Vrne false, če je e-poštni naslov že zaseden. Po registraciji je uporabnik prijavljen.
@@ -55,15 +64,11 @@ function PodatkiProvider({ children }) {
 
   const odjavi = () => posodobi({ prijavljenId: null })
 
-  // Testne recepte lahko ureja vsak prijavljen uporabnik, ostale samo njihov avtor.
-  const smeUrejati = (recept) =>
-    uporabnik !== null && (recept.avtorId === undefined || recept.avtorId === uporabnik.id)
-
   // Brez id-ja doda nov recept, z id-jem shrani spremembe. Vrne id recepta.
   const shraniRecept = (polja, id) => {
     const { recepti: shranjeni } = beri()
     if (id === undefined) {
-      const nov = Math.max(...zdruziRecepte(shranjeni).map((r) => r.id)) + 1
+      const nov = Math.max(...[...testniRecepti, ...shranjeni].map((r) => r.id)) + 1
       posodobi({ recepti: [...shranjeni, { ...polja, id: nov, avtorId: uporabnik.id, avtor: uporabnik.ime }] })
       return nov
     }
@@ -72,8 +77,15 @@ function PodatkiProvider({ children }) {
     return id
   }
 
+  const izbrisiRecept = (id) => {
+    const { recepti: shranjeni, izbrisani } = beri()
+    posodobi({ recepti: shranjeni.filter((r) => r.id !== id), izbrisani: [...izbrisani, id] })
+  }
+
   return (
-    <PodatkiContext value={{ uporabnik, recepti, registriraj, prijavi, odjavi, smeUrejati, shraniRecept }}>
+    <PodatkiContext
+      value={{ uporabnik, recepti, registriraj, prijavi, odjavi, shraniRecept, izbrisiRecept }}
+    >
       {children}
     </PodatkiContext>
   )

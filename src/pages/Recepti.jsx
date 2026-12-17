@@ -8,23 +8,24 @@ import './Domov.css'
 function Recepti() {
   const { recepti } = usePodatki()
   const [iskanje, setIskanje] = useState('')
-  const [kategorija, setKategorija] = useState('')
+  const [izbrane, setIzbrane] = useState([])
 
   // Začasno filtriranje na odjemalcu; kasneje ga nadomesti poizvedba v bazi.
   const prikazani = recepti.filter(
     (r) =>
       r.naziv.toLowerCase().includes(iskanje.trim().toLowerCase()) &&
-      (kategorija === '' || r.kategorija === kategorija),
+      izbrane.every((k) => r.kategorije.includes(k)),
   )
 
   return (
     <>
-      <NaslovStrani naslov="Recepti" podnaslov="Poišči recept po imenu ali kategoriji." />
+      <NaslovStrani naslov="Recepti" podnaslov="Poišči recept po imenu in eni ali več kategorijah." />
       <FilterRecepti
         iskanje={iskanje}
-        kategorija={kategorija}
+        izbrane={izbrane}
+        stevilo={(k) => prikazani.filter((r) => r.kategorije.includes(k)).length}
         onIskanje={setIskanje}
-        onKategorija={setKategorija}
+        onIzbrane={setIzbrane}
       />
       <p aria-live="polite">Število rezultatov: {prikazani.length}</p>
       <div className="mreza">

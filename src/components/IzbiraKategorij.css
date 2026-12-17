@@ -1,0 +1,55 @@
+.izbira-kategorij {
+  min-width: 0;
+  margin: 0 0 var(--razmik-4);
+  padding: 0;
+  border: 0;
+}
+
+.izbira-kategorij legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.izbira-kategorij__skupina {
+  margin: var(--razmik-2) 0 var(--razmik-1);
+  font-size: 0.9rem;
+  color: var(--barva-besedilo-bledo);
+}
+
+.izbira-kategorij__seznam {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+}
+
+.izbira-kategorij__moznost {
+  position: relative;
+  cursor: pointer;
+}
+
+.izbira-kategorij__moznost span {
+  display: block;
+  padding: 0.25rem 0.8rem;
+  border: 2px solid var(--barva-obroba);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color var(--prehod),
+    border-color var(--prehod);
+}
+
+.izbira-kategorij__moznost:hover span {
+  border-color: var(--barva-primarna);
+}
+
+.izbira-kategorij__moznost input:checked + span {
+  background: var(--barva-primarna);
+  border-color: var(--barva-primarna);
+  color: #fff;
+}
+
+.izbira-kategorij__moznost input:focus-visible + span {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: 2px;
+}

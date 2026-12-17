@@ -1,0 +1,64 @@
+.izbira-slike {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.izbira-slike legend {
+  margin-bottom: var(--razmik-1);
+  padding: 0;
+  font-weight: 600;
+}
+
+.izbira-slike__mreza {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--razmik-2);
+  margin-bottom: var(--razmik-3);
+}
+
+.izbira-slike__moznost {
+  position: relative;
+  cursor: pointer;
+}
+
+.izbira-slike__moznost img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 3px solid transparent;
+  border-radius: var(--polmer);
+  transition: border-color var(--prehod);
+}
+
+.izbira-slike__moznost:hover img {
+  border-color: var(--barva-obroba);
+}
+
+.izbira-slike__moznost input:checked + img {
+  border-color: var(--barva-primarna);
+}
+
+.izbira-slike__moznost input:focus-visible + img,
+.izbira-slike__nalozi:focus-within {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: 2px;
+}
+
+.izbira-slike__nalozi {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 2px dashed var(--barva-primarna);
+  border-radius: var(--polmer);
+  color: var(--barva-primarna-temna);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--prehod);
+}
+
+.izbira-slike__nalozi:hover {
+  background: var(--barva-primarna-svetla);
+}

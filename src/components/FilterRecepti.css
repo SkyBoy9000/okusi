@@ -10,3 +10,37 @@
     gap: var(--razmik-3);
   }
 }
+
+.filter__izbrane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-2);
+  margin-bottom: var(--razmik-3);
+}
+
+.filter__izbrana,
+.filter__pocisti {
+  padding: 0.25rem 0.8rem;
+  border: 2px solid var(--barva-primarna);
+  border-radius: 999px;
+  background: var(--barva-primarna);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--prehod);
+}
+
+.filter__izbrana:hover {
+  background: var(--barva-primarna-temna);
+}
+
+.filter__pocisti {
+  background: transparent;
+  color: var(--barva-primarna-temna);
+}
+
+.filter__pocisti:hover {
+  background: var(--barva-primarna-svetla);
+}

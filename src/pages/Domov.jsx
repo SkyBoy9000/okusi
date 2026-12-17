@@ -17,6 +17,9 @@ function Domov() {
         </p>
         <div className="hero__gumbi">
           <Gumb to="/recepti">Poglej recepte</Gumb>
+          <Gumb to="/kaj-bi-jedli" razlicica="obrobni">
+            Kaj bi danes jedli?
+          </Gumb>
         </div>
       </section>
 
@@ -32,7 +35,7 @@ function Domov() {
       <Kartica naslov="Zakaj Okusi?" razred="domov__prednosti">
         <ul className="prednosti">
           <li>Jasne sestavine in koraki priprave</li>
-          <li>Iskanje po imenu in kategoriji</li>
+          <li>Iskanje po imenu in več kategorijah hkrati</li>
           <li>Dodajanje lastnih receptov</li>
         </ul>
       </Kartica>
