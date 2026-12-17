@@ -49,6 +49,11 @@
   color: var(--barva-napaka);
 }
 
+.gumb:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .gumb:focus-visible {
   box-shadow: 0 0 0 4px rgb(29 78 216 / 0.25);
 }

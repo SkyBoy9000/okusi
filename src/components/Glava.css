@@ -102,7 +102,8 @@
   list-style: none;
 }
 
-.glava__nav a {
+.glava__nav a,
+.glava__nav button {
   display: block;
   padding: 0.6rem 0.9rem;
   border-radius: var(--polmer);
@@ -114,7 +115,27 @@
     color var(--prehod);
 }
 
-.glava__nav a:hover {
+.glava__nav button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.glava__ime {
+  display: inline-block;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.glava__nav a:hover,
+.glava__nav button:hover {
   background: var(--barva-primarna-svetla);
   color: var(--barva-primarna-temna);
 }

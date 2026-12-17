@@ -9,10 +9,10 @@
   margin-top: var(--razmik-3);
 }
 
-.obrazec__uspeh {
+.obrazec__napaka {
   padding: var(--razmik-2) var(--razmik-3);
-  background: #dcfce7;
+  background: var(--barva-napaka-ozadje);
   border-radius: var(--polmer);
-  color: #166534;
+  color: var(--barva-napaka);
   font-weight: 600;
 }

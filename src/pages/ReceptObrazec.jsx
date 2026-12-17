@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { kategorije, recepti } from '../data/recepti'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { usePodatki } from '../context/podatki'
+import { kategorije, tezavnosti } from '../data/recepti'
 import Gumb from '../components/Gumb'
 import Kartica from '../components/Kartica'
 import NaslovStrani from '../components/NaslovStrani'
@@ -8,40 +9,87 @@ import VnosnoPolje from '../components/VnosnoPolje'
 import NiNajdeno from './NiNajdeno'
 import './Obrazec.css'
 
+// Besedilo razdeli na neprazne vrstice.
+const vVrstice = (besedilo) =>
+  besedilo
+    .split('\n')
+    .map((v) => v.trim())
+    .filter(Boolean)
+
 // Ista stran služi dodajanju (/recepti/novo) in urejanju (/recepti/:id/uredi).
 function ReceptObrazec() {
   const { id } = useParams()
-  const urejanje = id !== undefined
-  const recept = urejanje ? recepti.find((r) => r.id === Number(id)) : null
-  const [napake, setNapake] = useState({})
-  const [uspeh, setUspeh] = useState(false)
+  const { recepti, smeUrejati } = usePodatki()
+  if (id === undefined) return <Obrazec key="novo" />
 
-  if (urejanje && !recept) {
-    return <NiNajdeno sporocilo="Recepta za urejanje ne najdemo." />
+  const recept = recepti.find((r) => r.id === Number(id))
+  if (!recept) return <NiNajdeno sporocilo="Recepta za urejanje ne najdemo." />
+  if (!smeUrejati(recept)) {
+    return (
+      <>
+        <NaslovStrani naslov="Uredi recept" podnaslov="Ta recept lahko ureja samo njegov avtor." />
+        <Gumb to={`/recepti/${recept.id}`}>Nazaj na recept</Gumb>
+      </>
+    )
   }
+  return <Obrazec key={id} recept={recept} />
+}
+
+// Brez recepta doda novega, z njim shrani spremembe.
+function Obrazec({ recept }) {
+  const { shraniRecept } = usePodatki()
+  const navigate = useNavigate()
+  const [napake, setNapake] = useState({})
+  const obrazec = useRef(null)
+  const urejanje = recept !== undefined
+
+  // Obrazec je dolg, zato uporabnika premaknemo na prvo polje z napako.
+  useEffect(() => {
+    const prvo = obrazec.current.querySelector('[aria-invalid="true"]')
+    if (!prvo) return
+    prvo.scrollIntoView({ block: 'center' })
+    prvo.focus({ preventScroll: true })
+  }, [napake])
 
   const oddaj = (e) => {
     e.preventDefault()
     const podatki = new FormData(e.target)
+    const polja = {
+      naziv: podatki.get('naziv').trim(),
+      kategorija: podatki.get('kategorija'),
+      opis: podatki.get('opis').trim(),
+      cas: Number(podatki.get('cas')),
+      tezavnost: podatki.get('tezavnost'),
+      sestavine: vVrstice(podatki.get('sestavine')),
+      koraki: vVrstice(podatki.get('koraki')),
+    }
     const nove = {}
-    if (!podatki.get('naziv').trim()) nove.naziv = 'Vnesi naziv recepta.'
-    if (!podatki.get('kategorija')) nove.kategorija = 'Izberi kategorijo.'
-    if (podatki.get('opis').trim().length < 10) nove.opis = 'Opis naj ima vsaj 10 znakov.'
-    if (!(Number(podatki.get('cas')) > 0)) nove.cas = 'Vnesi čas priprave v minutah.'
-    if (!podatki.get('sestavine').trim()) nove.sestavine = 'Vnesi vsaj eno sestavino.'
-    setNapake(nove)
-    // Podatki se zaenkrat ne shranjujejo.
-    setUspeh(Object.keys(nove).length === 0)
+    if (!polja.naziv) nove.naziv = 'Vnesi naziv recepta.'
+    if (!polja.kategorija) nove.kategorija = 'Izberi kategorijo.'
+    if (polja.opis.length < 10) nove.opis = 'Opis naj ima vsaj 10 znakov.'
+    if (!(polja.cas > 0)) nove.cas = 'Vnesi čas priprave v minutah, samo številko.'
+    if (polja.sestavine.length === 0) nove.sestavine = 'Vnesi vsaj eno sestavino.'
+    if (polja.koraki.length === 0) nove.koraki = 'Vnesi vsaj en korak priprave.'
+    if (Object.keys(nove).length > 0) {
+      setNapake({ ...nove, splosna: 'Recept še ni shranjen. Popravi označena polja.' })
+      return
+    }
+
+    try {
+      navigate(`/recepti/${shraniRecept(polja, recept?.id)}`)
+    } catch {
+      setNapake({ splosna: 'Shranjevanje v brskalnik ni uspelo. Poskusi znova.' })
+    }
   }
 
   return (
     <>
       <NaslovStrani
         naslov={urejanje ? 'Uredi recept' : 'Dodaj recept'}
-        podnaslov="Izpolni obrazec. Podatki se zaenkrat še ne shranjujejo."
+        podnaslov={urejanje ? 'Popravi podatke in jih shrani.' : 'Izpolni obrazec in shrani svoj recept.'}
       />
       <Kartica razred="obrazec">
-        <form onSubmit={oddaj} noValidate>
+        <form ref={obrazec} onSubmit={oddaj} noValidate>
           <VnosnoPolje oznaka="Naziv" name="naziv" defaultValue={recept?.naziv} napaka={napake.naziv} />
           <VnosnoPolje
             oznaka="Kategorija"
@@ -58,7 +106,7 @@ function ReceptObrazec() {
             ))}
           </VnosnoPolje>
           <VnosnoPolje
-            oznaka="Opis"
+            oznaka="Opis (vsaj 10 znakov)"
             tip="textarea"
             name="opis"
             defaultValue={recept?.opis}
@@ -73,6 +121,18 @@ function ReceptObrazec() {
             napaka={napake.cas}
           />
           <VnosnoPolje
+            oznaka="Zahtevnost"
+            tip="select"
+            name="tezavnost"
+            defaultValue={recept?.tezavnost ?? tezavnosti[0]}
+          >
+            {tezavnosti.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </VnosnoPolje>
+          <VnosnoPolje
             oznaka="Sestavine (vsaka v svoji vrstici)"
             tip="textarea"
             vrstice={5}
@@ -80,14 +140,22 @@ function ReceptObrazec() {
             defaultValue={recept?.sestavine.join('\n')}
             napaka={napake.sestavine}
           />
-          {uspeh && (
-            <p className="obrazec__uspeh" role="status">
-              Obrazec je veljaven. Shranjevanje bo na voljo po povezavi z bazo.
+          <VnosnoPolje
+            oznaka="Priprava (vsak korak v svoji vrstici)"
+            tip="textarea"
+            vrstice={5}
+            name="koraki"
+            defaultValue={recept?.koraki.join('\n')}
+            napaka={napake.koraki}
+          />
+          {napake.splosna && (
+            <p className="obrazec__napaka" role="alert">
+              {napake.splosna}
             </p>
           )}
           <div className="obrazec__gumbi">
             <Gumb tip="submit">{urejanje ? 'Shrani spremembe' : 'Dodaj recept'}</Gumb>
-            <Gumb to="/recepti" razlicica="obrobni">
+            <Gumb to={urejanje ? `/recepti/${recept.id}` : '/recepti'} razlicica="obrobni">
               Prekliči
             </Gumb>
           </div>

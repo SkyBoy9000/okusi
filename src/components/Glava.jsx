@@ -1,20 +1,25 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { usePodatki } from '../context/podatki'
 import './Glava.css'
 
 const povezave = [
   { to: '/', oznaka: 'Domov' },
   { to: '/recepti', oznaka: 'Recepti' },
   { to: '/recepti/novo', oznaka: 'Dodaj recept' },
-  { to: '/prijava', oznaka: 'Prijava' },
-  { to: '/registracija', oznaka: 'Registracija' },
 ]
+
+const prijava = { to: '/prijava', oznaka: 'Prijava / Registracija' }
 
 function Glava() {
   const [odprto, setOdprto] = useState(false)
+  const { uporabnik, odjavi } = usePodatki()
   const { pathname } = useLocation()
   // Povezava »Recepti« je aktivna tudi na straneh s podrobnostmi, ne pa pri dodajanju.
   const jeSeznam = pathname.startsWith('/recepti') && pathname !== '/recepti/novo'
+  // Skupni gumb za prijavo je aktiven tudi na strani za registracijo.
+  const jeAktivna = (to) =>
+    (to === '/recepti' && jeSeznam) || (to === '/prijava' && pathname === '/registracija')
 
   // Meni zapremo s tipko Esc.
   useEffect(() => {
@@ -46,18 +51,32 @@ function Glava() {
           className={`glava__nav ${odprto ? 'glava__nav--odprta' : ''}`}
         >
           <ul>
-            {povezave.map((p) => (
+            {(uporabnik ? povezave : [...povezave, prijava]).map((p) => (
               <li key={p.to}>
                 <NavLink
                   to={p.to}
                   end
-                  className={p.to === '/recepti' && jeSeznam ? 'active' : undefined}
+                  className={jeAktivna(p.to) ? 'active' : undefined}
                   onClick={() => setOdprto(false)}
                 >
                   {p.oznaka}
                 </NavLink>
               </li>
             ))}
+            {uporabnik && (
+              <li>
+                <button
+                  type="button"
+                  title={`Prijavljen: ${uporabnik.email}`}
+                  onClick={() => {
+                    setOdprto(false)
+                    odjavi()
+                  }}
+                >
+                  Odjava (<span className="glava__ime">{uporabnik.ime}</span>)
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

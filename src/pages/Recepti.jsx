@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { recepti } from '../data/recepti'
+import { usePodatki } from '../context/podatki'
 import FilterRecepti from '../components/FilterRecepti'
 import NaslovStrani from '../components/NaslovStrani'
 import ReceptKartica from '../components/ReceptKartica'
 import './Domov.css'
 
 function Recepti() {
+  const { recepti } = usePodatki()
   const [iskanje, setIskanje] = useState('')
   const [kategorija, setKategorija] = useState('')
 

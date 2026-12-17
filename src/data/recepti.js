@@ -174,3 +174,5 @@ export const recepti = [
 ]
 
 export const kategorije = [...new Set(recepti.map((r) => r.kategorija))]
+
+export const tezavnosti = ['Lahko', 'Srednje', 'Zahtevno']

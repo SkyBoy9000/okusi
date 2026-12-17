@@ -1,7 +1,7 @@
 # Okusi: katalog receptov
 
 Frontend spletne aplikacije **Okusi**, narejen v Reactu (Vite) kot Vaja 7 pri predmetu Spletne aplikacije.
-Aplikacija za zdaj prikazuje testne podatke, povezava z bazo bo dodana kasneje.
+Računi in recepti se za zdaj shranjujejo v brskalnik (localStorage), povezava z bazo bo dodana kasneje.
 
 ## Opis
 
@@ -29,8 +29,8 @@ priprave ter dodajajo in urejajo svoje recepte.
 | `/` | Domača stran |
 | `/recepti` | Seznam receptov z iskanjem in filtriranjem |
 | `/recepti/:id` | Podrobnosti recepta (dinamična pot) |
-| `/recepti/novo` | Obrazec za dodajanje recepta |
-| `/recepti/:id/uredi` | Obrazec za urejanje recepta |
+| `/recepti/novo` | Obrazec za dodajanje recepta (samo prijavljeni) |
+| `/recepti/:id/uredi` | Obrazec za urejanje recepta (samo prijavljeni) |
 | `/prijava` | Prijava |
 | `/registracija` | Registracija |
 | `*` | Stran 404 |
@@ -62,7 +62,8 @@ npm run preview  # lokalni ogled produkcijske različice
 src/
   assets/      slike in ikone
   components/  ponovno uporabne komponente
-  data/        testni podatki (recepti)
+  context/     prijavljen uporabnik in recepti za vso aplikacijo
+  data/        testni podatki (recepti) in shranjevanje v brskalnik
   layouts/     skupna postavitev (Layout z glavo, nogo in Outlet)
   pages/       strani aplikacije
 ```

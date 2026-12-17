@@ -1,10 +1,11 @@
-import { recepti } from '../data/recepti'
+import { usePodatki } from '../context/podatki'
 import Gumb from '../components/Gumb'
 import Kartica from '../components/Kartica'
 import ReceptKartica from '../components/ReceptKartica'
 import './Domov.css'
 
 function Domov() {
+  const { recepti } = usePodatki()
   const izpostavljeni = recepti.slice(0, 3)
 
   return (
@@ -16,9 +17,6 @@ function Domov() {
         </p>
         <div className="hero__gumbi">
           <Gumb to="/recepti">Poglej recepte</Gumb>
-          <Gumb to="/registracija" razlicica="obrobni">
-            Ustvari račun
-          </Gumb>
         </div>
       </section>
 
